@@ -12,7 +12,7 @@ const nextConfig = {
     return [
       {
         source: "/dashboard",
-        destination: "/dashboard/social",
+        destination: "/dashboard/default",
         permanent: false,
       },
     ];

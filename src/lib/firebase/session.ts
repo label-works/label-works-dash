@@ -23,7 +23,7 @@ async function startSession(credential: UserCredential, refresh = false, phone?:
     throw new Error(body?.error ?? "Could not start a session.");
   }
   // Full navigation so server components and the Redux store start from the new session.
-  window.location.assign("/dashboard/social");
+  window.location.assign("/dashboard/default");
 }
 
 export const loginWithEmail = async (email: string, password: string) =>

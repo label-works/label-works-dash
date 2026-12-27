@@ -6,6 +6,7 @@ import {
   Code,
   FileText,
   Globe,
+  LayoutDashboard,
   LayoutTemplate,
   type LucideIcon,
   Megaphone,
@@ -63,6 +64,10 @@ export interface NavGroup {
 }
 
 export const sidebarItems: NavGroup[] = [
+  {
+    id: 0,
+    items: [{ id: "dashboard", title: "Dashboard", url: "/dashboard/default", icon: LayoutDashboard }],
+  },
   {
     id: 1,
     label: "Design",

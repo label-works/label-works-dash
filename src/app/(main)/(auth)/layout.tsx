@@ -9,7 +9,7 @@ import { isAdminConfigured } from "@/server/firebase-admin";
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const user = await getSessionUser();
   // The dev preview user must still be able to open these pages.
-  if (user && isAdminConfigured) redirect("/dashboard/social");
+  if (user && isAdminConfigured) redirect("/dashboard/default");
 
   return (
     <div className="bg-background relative min-h-dvh">

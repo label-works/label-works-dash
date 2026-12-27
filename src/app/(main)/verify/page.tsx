@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Verify account · Label Works" };
 export default async function Page() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
-  if (user.status === "verified") redirect("/dashboard/social");
+  if (user.status === "verified") redirect("/dashboard/default");
 
   const closed = user.status === "rejected" || user.status === "suspended";
   const needsPhone = !closed && !user.phone;

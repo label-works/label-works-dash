@@ -14,7 +14,7 @@ export async function submitOtp(_: string | null, form: FormData) {
   if (otp !== DEV_OTP && !/^\d{6}$/.test(otp)) return "Enter the 6-digit code.";
   const error = await verifyOtp(user.uid, otp);
   if (error) return error;
-  redirect("/dashboard/social");
+  redirect("/dashboard/default");
 }
 
 export async function savePhone(_: string | null, form: FormData) {

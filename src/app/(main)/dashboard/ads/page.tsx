@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { requireUser } from "@/server/auth/guard";
 
 export const metadata: Metadata = { title: "Meta Ads · Label Works" };
 
@@ -20,7 +21,8 @@ const CAMPAIGNS = [
   { name: "Retargeting", status: "Paused", budget: "Rs 800 / day", spend: "Rs 4,500", orders: 7, roas: "1.8x" },
 ];
 
-export default function Page() {
+export default async function Page() {
+  await requireUser();
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">

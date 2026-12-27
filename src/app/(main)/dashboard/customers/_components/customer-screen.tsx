@@ -15,7 +15,7 @@ export async function CustomerScreen({
   empty: string;
   filter?: (customer: Customer) => boolean;
 }) {
-  if (!(await getAdminUser())) redirect("/dashboard/social");
+  if (!(await getAdminUser())) redirect("/dashboard/default");
   const all = isAdminConfigured ? await listCustomers() : [];
 
   return (

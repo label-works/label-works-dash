@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
+import { requireUser } from "@/server/auth/guard";
 
 import { PostComposer } from "./_components/post-composer";
 import { RecentPosts } from "./_components/recent-posts";
 
 export const metadata: Metadata = { title: "Social Posting · Label Works" };
 
-export default function Page() {
+export default async function Page() {
+  await requireUser();
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
