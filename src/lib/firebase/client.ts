@@ -1,5 +1,5 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth, initializeAuth, inMemoryPersistence } from "firebase/auth";
+import { browserPopupRedirectResolver, getAuth, initializeAuth, inMemoryPersistence } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,5 +14,9 @@ export function getClientAuth() {
     throw new Error("Firebase is not configured. Add the NEXT_PUBLIC_FIREBASE_* values to .env.local.");
   }
   if (getApps().length) return getAuth(getApp());
-  return initializeAuth(initializeApp(firebaseConfig), { persistence: inMemoryPersistence });
+  // initializeAuth leaves popups out unless a resolver is given; without it Google sign-in fails.
+  return initializeAuth(initializeApp(firebaseConfig), {
+    persistence: inMemoryPersistence,
+    popupRedirectResolver: browserPopupRedirectResolver,
+  });
 }
